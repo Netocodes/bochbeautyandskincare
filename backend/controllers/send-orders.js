@@ -239,7 +239,7 @@ Your Developer @NetoCodes
     <style>
       body, table, td { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
       img { -ms-interpolation-mode: bicubic; }
-      body { margin: 0; padding: 0; width: 100% !important; }
+      body { margin: 0; padding: 12px; width: 100% !important; }
 
       @media screen and (max-width: 600px) {
         .container { width: 100% !important; padding: 16px !important; }

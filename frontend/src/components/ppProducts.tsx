@@ -4,7 +4,7 @@ import { HiBarsArrowUp, HiSquaresPlus } from "react-icons/hi2";
 import { MdCloseFullscreen } from "react-icons/md";
 import { useState, useEffect, useMemo } from "react";
 import { FaRegEye } from "react-icons/fa";
-import { useCart } from "../context/usecart";
+// import { useCart } from "../context/usecart";
 import { SearchInput } from "./ppInputSearch";
 import { useNavigate } from "react-router-dom";
 import Rater from "react-rater";
@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { FaFilter } from "react-icons/fa";
 import { getCloudinaryUrl } from "../utils/cloud";
 import { toast } from "sonner";
+import { useCartStore } from "../stores/cartStore";
 
 export type Product = {
   id: number;
@@ -41,19 +42,20 @@ const Products = () => {
   const [search, setSearch] = useState("");
   const [isOpen, setOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [added_products, setAdded_products] = useState<number[]>([]);
+  // const [added_products, setAdded_products] = useState<number[]>([]);
   // const { data } = useFetch<Product[]>("/products.json");
   const navigate = useNavigate();
-  const { addToCart } = useCart();
-
-  const handleButton = (id: number) => {
-    const product = products.find((item) => item.id === id);
-    console.log(`this is your products: ${product}`);
-    if (product) {
-      addToCart(product, 1);
-      setAdded_products((prev) => [...prev, id]);
-    }
-  };
+  // const { addToCart } = useCart();
+  const isInCart = useCartStore((store) => store.isInCart);
+  const addToCart = useCartStore((store) => store.addToCart);
+  // const isInCart = (id: number) => {
+  //   const product = products.find((item) => item.id === id);
+  //   console.log(`this is your products: ${product}`);
+  //   if (product) {
+  //     addToCart(product, 1);
+  //     setAdded_products((prev) => [...prev, id]);
+  //   }
+  // };
 
   useEffect(() => {
     fetchProducts();
@@ -355,7 +357,8 @@ const Products = () => {
 
                       <Button
                         onClick={() => {
-                          handleButton(product.id);
+                          addToCart(product, 1);
+                          isInCart(product.id);
                         }}
                         className="bg-[#8c2643]"
                         placeholder={undefined}
@@ -364,9 +367,7 @@ const Products = () => {
                         onResize={undefined}
                         onResizeCapture={undefined}
                       >
-                        {added_products.includes(product.id)
-                          ? "Added 👍"
-                          : "Add to cart"}
+                        {isInCart(product.id) ? "Added 👍" : "Add to cart"}
                       </Button>
                     </div>
                   </div>

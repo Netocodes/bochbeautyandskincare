@@ -1,5 +1,4 @@
 import { Button, Spinner } from "@material-tailwind/react";
-import { useCart } from "../context/usecart";
 import { formFeilds } from "./personalInfo";
 import { Card } from "flowbite-react";
 import { useState } from "react";
@@ -8,6 +7,7 @@ import { Toaster, toast } from "sonner";
 import axios from "axios";
 import Papara from "../assets/papara-tbank.jpg";
 import { motion } from "framer-motion";
+import { useCartStore } from "../stores/cartStore";
 // import { Checkbox } from "@material-tailwind/react";
 
 <Toaster
@@ -18,11 +18,6 @@ import { motion } from "framer-motion";
 
 const Payment = () => {
   const [loading, setLoading] = useState(false);
-  // const [isChecked, setIsChecked] = useState(false);
-
-  // const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-  //   setIsChecked(event.target.checked);
-  // };
 
   const navigate = useNavigate();
   const personalInfo: formFeilds = JSON.parse(
@@ -31,7 +26,7 @@ const Payment = () => {
   const addressData: formFeilds = JSON.parse(
     window.sessionStorage.getItem("addressData") || "{}"
   );
-  const { cartItems, TotalPrice } = useCart();
+  const { cartItems, TotalPrice } = useCartStore();
   const total = TotalPrice();
   if (!personalInfo || !addressData) {
     return <h1>Fill in the form</h1>;
@@ -186,6 +181,7 @@ const Payment = () => {
             <h3 className="my-3">How to make payments:</h3>
             <ol className="list-decimal  list-inside flex flex-col gap-y-3 text-left leading-relaxed tracking-wide">
               {" "}
+              ]{" "}
               <li>
                 Copy our account number and prepare to make the payment.
               </li>{" "}

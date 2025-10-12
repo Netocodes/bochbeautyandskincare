@@ -1,16 +1,17 @@
 import { useEffect } from "react";
-import { useCart } from "../context/usecart";
 import { Button } from "@material-tailwind/react";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import { Link } from "react-router-dom";
 import CartComponent from "./cartcomp";
+import { useCartStore } from "../stores/cartStore";
 
 const CartPage = () => {
   useEffect(() => {
     // Scroll to the top of the page when the component mounts
     window.scrollTo(0, 0);
   }, []);
-  const { cartItems } = useCart();
+  // const { cartItems } = useCart();
+  const cartItems = useCartStore((store) => store.cartItems);
   if (cartItems.length === 0) {
     return (
       <div className="w-full h-dvh md:h-[70dvh] bg-gray-300 flex flex-col gap-y-8 items-center justify-center">

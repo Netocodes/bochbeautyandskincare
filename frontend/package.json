@@ -45,7 +45,8 @@
     "sonner": "^1.7.4",
     "swiper": "^11.1.15",
     "tailwind-merge": "^2.6.0",
-    "use-react-countries": "^2.0.1"
+    "use-react-countries": "^2.0.1",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

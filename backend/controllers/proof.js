@@ -7,7 +7,7 @@ export const Proof = (req, res) => {
   const orderId = req.body.orderId;
 
   // validate input
-  if (!file || !orderId || orderId.lenght > 5) {
+  if (!file || !orderId || orderId.length > 5) {
     return res
       .status(400)
       .send(
@@ -25,7 +25,8 @@ export const Proof = (req, res) => {
     attachments: [
       {
         filename: "Payment Slip", // Use the original file name
-        content: file.buffer, // Use the file buffer (in-memory)
+        content: file.buffer.toString("base64"),
+        contentType: file.mimetype, // Use the file buffer (in-memory)
       },
     ],
   };
@@ -35,7 +36,9 @@ export const Proof = (req, res) => {
     try {
       const { data, error } = await resend.emails.send(mailOptions);
       if (error) {
-        return res.status(400).json("Error sending Proof", error);
+        return res
+          .status(400)
+          .json({ error: "Error sending Proof data" + error.message });
       }
       res.status(200).json({
         message: "Proof uploaded, await confirmation and delivery slip",

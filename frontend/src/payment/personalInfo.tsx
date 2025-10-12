@@ -137,7 +137,7 @@ const PersonalInfo = () => {
                 >
                   <div
                     className="p-2 sticky top-0 bg-white z-10"
-                    onClick={(e) => e.stopPropagation()} // 👈 stop click from closing the menu
+                    onMouseDown={(e) => e.stopPropagation()} // 👈 stop click from closing the menu
                   >
                     <input
                       type="text"

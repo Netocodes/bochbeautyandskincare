@@ -5,7 +5,8 @@ import { GiShoppingCart } from "react-icons/gi";
 import { AiOutlineClose } from "react-icons/ai";
 
 import { NavLink } from "react-router-dom";
-import { useCart } from "../context/usecart";
+// import { useCart } from "../context/usecart";
+import { useCartStore } from "../stores/cartStore";
 interface navitem {
   id: number;
   text: string;
@@ -14,7 +15,9 @@ interface navitem {
 
 export const Navbar: React.FC = () => {
   const [isOpen, setOpen] = useState(false);
-  const { cartItems, TotalPrice } = useCart();
+  // const { cartItems, TotalPrice } = useCart();
+  const cartItems = useCartStore((state) => state.cartItems);
+  const TotalPrice = useCartStore((state) => state.TotalPrice);
   const handleNav = () => {
     setOpen(!isOpen);
   };

@@ -1,4 +1,3 @@
-import { useCart } from "../context/usecart";
 import { Link, useLocation } from "react-router-dom";
 import { Toaster, toast } from "sonner";
 import ErrorPage from "../components/error-page";
@@ -8,8 +7,11 @@ import { useState } from "react";
 import { Button } from "@material-tailwind/react";
 import { Product } from "../components/ppProducts";
 import { Carousel } from "flowbite-react";
+import { useCartStore } from "../stores/cartStore";
 const Details = () => {
-  const { addToCart, cartItems, UpdateQuantity } = useCart();
+  const addToCart = useCartStore((store) => store.addToCart);
+  const cartItems = useCartStore((store) => store.cartItems);
+  const UpdateQuantity = useCartStore((store) => store.UpdateQuantity);
   const location = useLocation();
   const [quantity, setQuantity] = useState<number>(1);
   const { product }: { product: Product } = location.state || {};

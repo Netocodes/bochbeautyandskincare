@@ -16,7 +16,7 @@ const OrderConfirm = () => {
             src="https://lottie.host/06465667-e667-4789-96df-d5e5eec113e4/G2nsZTCyG6.lottie"
             loop
             autoplay
-            className=""
+            className="h-44 bg-black/35"
           />
         </div>
         <div className="text-center py-6 md:py-12 w-full flex flex-col gap-y-8">

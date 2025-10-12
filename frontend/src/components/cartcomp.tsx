@@ -1,11 +1,14 @@
-import { useCart } from "../context/usecart";
 import { Link, useNavigate } from "react-router-dom";
 import { MdDeleteOutline } from "react-icons/md";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { Button } from "@material-tailwind/react";
 import SlidingText from "./slidertext";
+import { useCartStore } from "../stores/cartStore";
 const CartComponent = () => {
-  const { cartItems, RemoveCart, TotalPrice } = useCart();
+  const cartItems = useCartStore((store) => store.cartItems);
+  const RemoveCart = useCartStore((store) => store.RemoveCart);
+  const TotalPrice = useCartStore((store) => store.TotalPrice);
+  const clearCart = useCartStore((store) => store.clearCart);
   const navigate = useNavigate();
   const veiwProducts = (item: { id: number }[], idToFind: number) => {
     const selected = item.find(
@@ -21,23 +24,35 @@ const CartComponent = () => {
     <div>
       <section className=" relative">
         <div className="w-full bg-gray-100 border-4 shadow-lg  my-5 py-5 max-w-7xl px-4 md:px-5   mx-auto">
-          <h2 className="title font-manrope font-bold text-4xl leading-10 mb-8 text-center text-black">
-            Shopping Cart
-          </h2>
+          <div className="flex items-center justify-around">
+            <h2 className="title font-manrope font-bold text-4xl leading-10 mb-8 text-center text-black">
+              Shopping Cart
+            </h2>
+            <Button
+              children={"clear all Cart"}
+              className="bg-[#811d52]"
+              onClick={() => clearCart()}
+              placeholder={undefined}
+              onResize={undefined}
+              onResizeCapture={undefined}
+              onPointerEnterCapture={undefined}
+              onPointerLeaveCapture={undefined}
+            />
+          </div>
           <ul className="my-4 flex flex-col gap-y-6">
             {cartItems.map((items, key) => (
               <li
                 className="border-y border-4 bg-[#f5f4f4] shadow-2xl flex flex-col space-y-3 py-8 px-4 text-left md:flex-row sm:space-x-5 sm:space-y-0"
                 key={key}
               >
-                <div className="flex justify-between shrink-0">
+                <div className="inline-flex  justify-between shrink-0">
                   <img
                     className="h-48 w-48 max-w-full bg-[#811d52] rounded-lg object-contain"
                     src={items.imageUrl}
                     alt=""
                   />
                   {items.mini && (
-                    <div className=" py-2 px-1 h-20 text-center bg-[#8d0e49] text-white rounded ">
+                    <div className="py-2 px-1 h-fit text-center bg-[#8d0e49] text-white rounded ">
                       Mini Item
                     </div>
                   )}

@@ -75,6 +75,7 @@ const Upload = () => {
           },
         }
       );
+      console.log(formData);
       // setMessage(response.data);
       toast.success(response.data.message);
       clearCart();

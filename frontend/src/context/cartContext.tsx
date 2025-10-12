@@ -1,5 +1,6 @@
 import { createContext } from "react";
 import { Product } from "../components/ppProducts";
+
 export type CartContextType = {
   cartItems: Product[];
   like: Product[];
